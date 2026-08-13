@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSW KOL - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="login-page">
+
+        <!-- left side, branding -->
+        <section class="left-panel">
+            <div class="left-content">
+
+                <div class="creator-image">
+                    <img src="assets/creator.jpg" alt="JSW KOL Creator">
+
+                    <div class="creator-tag tag-live">🔴 Live creator</div>
+                    <div class="creator-tag tag-love">💜</div>
+                    <div class="creator-tag tag-fire">🔥</div>
+                    <div class="creator-tag tag-star">✨</div>
+
+                    <div class="reach-tag">
+                        <strong>4.8M</strong>
+                        <span>TOTAL REACH</span>
+                    </div>
+                </div>
+
+                <div class="brand-text">
+                    <div class="brand-small" data-th="JSW KOL PLATFORM" data-en="JSW KOL PLATFORM">JSW KOL PLATFORM</div>
+
+                    <h1>
+                        <span>Make creator</span>
+                        <br>
+                        <span>work</span>
+                        <span class="purple-text">work.</span>
+                    </h1>
+
+                    <p data-th="วิธีที่ง่ายขึ้นในการจัดการแคมเปญ ครีเอเตอร์ การอนุมัติ และผลลัพธ์" data-en="A simpler way to manage campaigns, creators, approvals, and results.">
+                        วิธีที่ง่ายขึ้นในการจัดการแคมเปญ ครีเอเตอร์ การอนุมัติ และผลลัพธ์
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="copyright">© JSW All rights reserved</div>
+        </section>
+
+        <!-- right side, login form -->
+        <section class="right-panel">
+
+            <div class="language-switch">
+                <button type="button" onclick="setLanguage('th')">TH</button>
+                <span>/</span>
+                <button type="button" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <div class="login-card">
+
+                <div class="login-header">
+                    <h2 data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</h2>
+                    <p data-th="กรอกข้อมูลเพื่อเข้าสู่ Workspace" data-en="Enter your credentials to access the workspace.">
+                        กรอกข้อมูลเพื่อเข้าสู่ Workspace
+                    </p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="username" data-th="อีเมล" data-en="Email address">อีเมล</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input type="email" id="username" name="username" autocomplete="email"
+                                placeholder="อีเมล" data-placeholder-th="อีเมล" data-placeholder-en="Email address">
+                        </div>
+                        <small class="error" id="usernameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" data-th="รหัสผ่าน" data-en="Password">รหัสผ่าน</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" name="password" autocomplete="current-password"
+                                placeholder="รหัสผ่าน" data-placeholder-th="รหัสผ่าน" data-placeholder-en="Password">
+                            <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Show password">👁</button>
+                        </div>
+                        <small class="error" id="passwordError"></small>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" data-th="ลืมรหัสผ่าน?" data-en="Forgot password?">ลืมรหัสผ่าน?</a>
+                    </div>
+
+                    <div class="form-error" id="formError"></div>
+
+                    <button type="submit" class="login-button">
+                        <span data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</span>
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span></span>
+                    <label data-th="หรือ" data-en="or">หรือ</label>
+                    <span></span>
+                </div>
+
+                <div class="register-section">
+                    <span data-th="ยังไม่มีบัญชี?" data-en="Don't have an account?">ยังไม่มีบัญชี?</span>
+                    <a href="register.html" data-th="สมัครสมาชิก" data-en="Register">สมัครสมาชิก</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/language.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
