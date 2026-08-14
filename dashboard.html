@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSW KOL - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="language-switch">
+    <button onclick="setLanguage('th')">TH</button>
+    <span>/</span>
+    <button onclick="setLanguage('en')">EN</button>
+</div>
+
+<main class="auth-container">
+    <section class="auth-card">
+
+        <div class="logo">
+            <h1>JSW KOL</h1>
+        </div>
+
+        <div class="auth-header">
+            <h2 data-th="ยินดีต้อนรับ" data-en="Welcome">ยินดีต้อนรับ</h2>
+            <p id="welcomeMessage">…</p>
+        </div>
+
+        <div id="dashboardInfo" class="dashboard-info"></div>
+
+        <button type="button" class="login-button" id="logoutButton">
+            <span data-th="ออกจากระบบ" data-en="Log out">ออกจากระบบ</span>
+        </button>
+
+    </section>
+</main>
+
+<script src="js/language.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

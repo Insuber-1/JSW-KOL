@@ -1,0 +1,11 @@
+services:
+  jsw-kol-platform:
+    build: .
+    container_name: jsw-kol-platform
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data

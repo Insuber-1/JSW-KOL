@@ -1,4 +1,5 @@
 const loginForm = document.getElementById("loginForm");
+const loginSubmitButton = loginForm.querySelector(".login-button");
 
 function togglePassword() {
     const password = document.getElementById("password");
@@ -13,7 +14,7 @@ function togglePassword() {
     }
 }
 
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearErrors(); // ล้าง error เก่าก่อนทุกครั้ง
 
@@ -42,10 +43,35 @@ loginForm.addEventListener("submit", function (event) {
 
     if (!valid) return;
 
-    // ยังไม่มี backend จริง เลยจำลองว่า login ไม่สำเร็จไปก่อน
-    // พอต่อ API แล้วค่อยย้าย showFormError() ไปไว้ตรง response ของ login ที่ผิดแทน
-    showFormError(getText("อีเมลหรือรหัสผ่านไม่ถูกต้อง", "Email or password is incorrect"));
+    setLoading(true);
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: username, password }),
+        });
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            showFormError(localizedError(data.code, data.message));
+            return;
+        }
+
+        // เข้าสู่ระบบสำเร็จ พาไปหน้า dashboard
+        window.location.href = "dashboard.html";
+    } catch (err) {
+        showFormError(getText("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง", "Could not reach the server. Please try again."));
+    } finally {
+        setLoading(false);
+    }
 });
+
+function setLoading(isLoading) {
+    if (!loginSubmitButton) return;
+    loginSubmitButton.disabled = isLoading;
+    loginSubmitButton.style.opacity = isLoading ? "0.65" : "";
+}
 
 function showError(inputId, message) {
     const input = document.getElementById(inputId);

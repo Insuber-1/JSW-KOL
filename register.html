@@ -21,62 +21,65 @@
             <h1>JSW KOL</h1>
         </div>
 
-        <div class="auth-header">
+        <div class="auth-header" id="mainAuthHeader">
             <h2 data-th="สมัครสมาชิก" data-en="Registration">สมัครสมาชิก</h2>
             <p data-th="สมัครสมาชิกสำหรับ Staff Member" data-en="Register as a Staff Member">สมัครสมาชิกสำหรับ Staff Member</p>
         </div>
 
-        <form id="registerForm">
+        <div id="registerFormSection">
+            <form id="registerForm">
 
-            <div class="form-group">
-                <label for="firstName" data-th="ชื่อ" data-en="First Name">ชื่อ</label>
-                <input type="text" id="firstName" placeholder="ชื่อ" data-placeholder-th="ชื่อ" data-placeholder-en="First name">
-                <small class="error" id="firstNameError"></small>
+                <div class="form-group">
+                    <label for="firstName" data-th="ชื่อ" data-en="First Name">ชื่อ</label>
+                    <input type="text" id="firstName" placeholder="ชื่อ" data-placeholder-th="ชื่อ" data-placeholder-en="First name">
+                    <small class="error" id="firstNameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName" data-th="นามสกุล" data-en="Last Name">นามสกุล</label>
+                    <input type="text" id="lastName" placeholder="นามสกุล" data-placeholder-th="นามสกุล" data-placeholder-en="Last name">
+                    <small class="error" id="lastNameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerUsername" data-th="Username" data-en="Username">Username</label>
+                    <input type="text" id="registerUsername" placeholder="Username" data-placeholder-th="Username" data-placeholder-en="Username">
+                    <small class="error" id="registerUsernameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-th="อีเมล" data-en="Email">อีเมล</label>
+                    <input type="email" id="email" placeholder="example@email.com">
+                    <small class="error" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword" data-th="รหัสผ่าน" data-en="Password">รหัสผ่าน</label>
+                    <input type="password" id="registerPassword" placeholder="รหัสผ่าน" data-placeholder-th="รหัสผ่าน" data-placeholder-en="Password">
+                    <small class="error" id="registerPasswordError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" data-th="ยืนยันรหัสผ่าน" data-en="Confirm Password">ยืนยันรหัสผ่าน</label>
+                    <input type="password" id="confirmPassword" placeholder="ยืนยันรหัสผ่าน" data-placeholder-th="ยืนยันรหัสผ่าน" data-placeholder-en="Confirm password">
+                    <small class="error" id="confirmPasswordError"></small>
+                </div>
+
+                <div class="form-error" id="registerFormError"></div>
+
+                <button type="submit" class="login-button" id="registerSubmitButton">
+                    <span data-th="สมัครสมาชิก" data-en="Register">สมัครสมาชิก</span>
+                </button>
+
+            </form>
+
+            <div class="register-section">
+                <span data-th="มีบัญชีอยู่แล้ว?" data-en="Already have an account?">มีบัญชีอยู่แล้ว?</span>
+                <a href="index.html" data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</a>
             </div>
-
-            <div class="form-group">
-                <label for="lastName" data-th="นามสกุล" data-en="Last Name">นามสกุล</label>
-                <input type="text" id="lastName" placeholder="นามสกุล" data-placeholder-th="นามสกุล" data-placeholder-en="Last name">
-                <small class="error" id="lastNameError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="registerUsername" data-th="Username" data-en="Username">Username</label>
-                <input type="text" id="registerUsername" placeholder="Username" data-placeholder-th="Username" data-placeholder-en="Username">
-                <small class="error" id="registerUsernameError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="email" data-th="อีเมล" data-en="Email">อีเมล</label>
-                <input type="email" id="email" placeholder="example@email.com">
-                <small class="error" id="emailError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="registerPassword" data-th="รหัสผ่าน" data-en="Password">รหัสผ่าน</label>
-                <input type="password" id="registerPassword" placeholder="รหัสผ่าน" data-placeholder-th="รหัสผ่าน" data-placeholder-en="Password">
-                <small class="error" id="registerPasswordError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword" data-th="ยืนยันรหัสผ่าน" data-en="Confirm Password">ยืนยันรหัสผ่าน</label>
-                <input type="password" id="confirmPassword" placeholder="ยืนยันรหัสผ่าน" data-placeholder-th="ยืนยันรหัสผ่าน" data-placeholder-en="Confirm password">
-                <small class="error" id="confirmPasswordError"></small>
-            </div>
-
-            <div class="form-error" id="registerFormError"></div>
-
-            <button type="submit" class="login-button">
-                <span data-th="สมัครสมาชิก" data-en="Register">สมัครสมาชิก</span>
-            </button>
-
-        </form>
-
-        <div class="register-section">
-            <span data-th="มีบัญชีอยู่แล้ว?" data-en="Already have an account?">มีบัญชีอยู่แล้ว?</span>
-            <a href="index.html" data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</a>
         </div>
 
+        <!-- ตอนนี้ปิดระบบยืนยันอีเมลไว้ สมัครเสร็จแล้วเข้าสู่ระบบได้เลย -->
     </section>
 </main>
 
