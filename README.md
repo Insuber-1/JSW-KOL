@@ -24,8 +24,8 @@ HTML, CSS, JavaScript (Vanilla) — ไม่มี dependency หรือ fram
 ไม่ต้องติดตั้งอะไร แค่ clone หรือดาวน์โหลดโปรเจกต์มา:
 
 ```bash
-git clone https://github.com/Insuber-1/JSW-KOL.git
-cd JSW KOL
+git clone https://github.com/Insuber-1/ชื่อ-repo.git
+cd ชื่อ-repo
 ```
 
 ## วิธีรัน
@@ -39,7 +39,7 @@ cd JSW KOL
 เปิดตรงๆ บางฟีเจอร์อาจมีปัญหาเรื่อง path/CORS ถ้ามี Python:
 
 ```bash
-python -m http.server 8080
+python -m http.server 8000
 ```
 
 หรือถ้ามี Node.js:
@@ -48,7 +48,7 @@ python -m http.server 8080
 npx serve .
 ```
 
-จากนั้นเข้า `http://localhost:8080`
+จากนั้นเข้า `http://localhost:8000`
 
 ## หมายเหตุ
 
